@@ -106,6 +106,7 @@ def plot_cluster_view(
 
     ax.grid()
     ax.legend(loc='upper left')
+    ax.invert_xaxis()
 
     # Сохранение результата
     fig.savefig(f'{savepath}{num_cls}.png', dpi=300, bbox_inches='tight')

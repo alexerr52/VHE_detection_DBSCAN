@@ -13,7 +13,8 @@ def load_photons_data(filepath, **kwargs):
     if not (os.path.exists(filepath) and os.path.isfile(filepath)):
         raise FileNotFoundError(f"File not found or unavailable: {filepath}")
     
-    df = pd.read_csv(filepath, sep=r'\s+')    
+    sep = ',' if filepath.lower().endswith('.csv') else r'\s+'  # .csv is comma-separated, .dat is whitespace-separated
+    df = pd.read_csv(filepath, sep=sep)
     N_dots = df.shape[0]
     data = np.zeros((N_dots, 5)) # working array
     data[:, 0] = np.radians((df['l'].values + 180) % 360 - 180) #converting in radians and in (-180, 180) formatпоб for simplification of calculations with haversine_distances
